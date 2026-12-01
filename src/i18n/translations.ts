@@ -11,7 +11,7 @@ export const translations = {
       greeting: "Hi, I'm",
       role: "Full-Stack Developer & Backend Engineer",
       summary:
-        "Computer Science student building desktop plugins in C#, reliable bots and services in Go & Python, and modern web applications with React and TypeScript.",
+        "Backend and full-stack developer building desktop plugins in C#, reliable bots and services in Go & Python, and modern web applications with React and TypeScript.",
       contact: "Get in touch",
       viewProjects: "Explore projects",
       metrics: {
@@ -26,7 +26,7 @@ export const translations = {
       eyebrow: "01 / ABOUT",
       title: "Engineering software with clarity and purpose.",
       description1:
-        "I'm a Computer Science student from Brazil focused on backend architecture, developer tooling, and full-stack web applications. I enjoy solving practical problems end-to-end, from writing automated C# plugins for the FFXIV Dalamud ecosystem to building fast Discord bots in Go and Python.",
+        "I'm a software developer from Brazil focused on backend architecture, automation tooling, and full-stack web applications. I enjoy solving practical problems end-to-end, from writing automated C# plugins for the FFXIV Dalamud ecosystem to building fast Discord bots in Go and Python.",
       description2:
         "I continuously invest in software engineering fundamentals like object-oriented design, relational data modeling, SQL, and clean APIs while shipping real projects used by communities.",
       skillsTitle: "Tech Stack & Tooling",
@@ -97,7 +97,7 @@ export const translations = {
       greeting: "Olá, eu sou",
       role: "Desenvolvedor Full-Stack & Backend",
       summary:
-        "Estudante de Ciência da Computação criando plugins em C#, bots e serviços em Go e Python, além de aplicações web modernas com React e TypeScript.",
+        "Desenvolvedor backend e full-stack criando plugins em C#, bots e serviços em Go e Python, além de aplicações web modernas com React e TypeScript.",
       contact: "Entrar em contato",
       viewProjects: "Ver projetos",
       metrics: {
@@ -112,7 +112,7 @@ export const translations = {
       eyebrow: "01 / SOBRE",
       title: "Construindo software com clareza e propósito.",
       description1:
-        "Sou estudante de Ciência da Computação focado em arquitetura backend, automação e desenvolvimento web full-stack. Gosto de resolver problemas reais de ponta a ponta, desde plugins desktop em C# para o ecossistema Dalamud (FFXIV) até bots rápidos em Go e Python.",
+        "Sou desenvolvedor de software focado em arquitetura backend, automação e desenvolvimento web full-stack. Gosto de resolver problemas reais de ponta a ponta, desde plugins desktop em C# para o ecossistema Dalamud (FFXIV) até bots rápidos em Go e Python.",
       description2:
         "Invisto continuamente em fundamentos de engenharia de software como orientação a objetos, modelagem de dados, SQL e APIs limpas, colocando projetos reais em produção para comunidades.",
       skillsTitle: "Stack & Ferramentas",

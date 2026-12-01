@@ -115,7 +115,7 @@ export default function Hero() {
                   <p className="font-mono text-xs text-[#a9a6b8]">@n0way02</p>
                   <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#a9a6b8]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#7E86F5]" />
-                    Computer Science
+                    Backend &amp; Full-Stack
                   </p>
                 </div>
               </div>
