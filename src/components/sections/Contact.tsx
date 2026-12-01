@@ -4,7 +4,17 @@ import { useState, useEffect } from 'react'
 import { useLanguage } from '@/i18n/LanguageContext'
 import emailjs from '@emailjs/browser'
 
-export default function Contact() {
+type EmailConfig = {
+  serviceId: string
+  templateId: string
+  publicKey: string
+}
+
+type ContactProps = {
+  emailConfig?: EmailConfig
+}
+
+export default function Contact({ emailConfig }: ContactProps) {
   const { t } = useLanguage()
   const [formData, setFormData] = useState({
     name: '',
@@ -13,11 +23,15 @@ export default function Contact() {
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
+  const serviceId = emailConfig?.serviceId || process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || ''
+  const templateId = emailConfig?.templateId || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || ''
+  const publicKey = emailConfig?.publicKey || process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ''
+
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
-      emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY)
+    if (publicKey) {
+      emailjs.init({ publicKey })
     }
-  }, [])
+  }, [publicKey])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -25,22 +39,20 @@ export default function Contact() {
     try {
       setStatus('loading')
 
-      if (
-        !process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ||
-        !process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
-      ) {
+      if (!serviceId || !templateId || !publicKey) {
         throw new Error('EmailJS configuration is missing')
       }
 
       await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         {
           from_name: formData.name,
           from_email: formData.email,
           message: formData.message,
           to_name: 'Vinícius',
-        }
+        },
+        { publicKey }
       )
 
       setStatus('success')
