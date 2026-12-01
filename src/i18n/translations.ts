@@ -26,7 +26,7 @@ export const translations = {
       eyebrow: "01 / ABOUT",
       title: "Engineering software with clarity and purpose.",
       description1:
-        "I'm a Computer Science student from Brazil focused on backend architecture, developer tooling, and full-stack web applications. I enjoy solving practical problems end-to-end — from writing automated C# plugins for the FFXIV Dalamud ecosystem to building fast Discord bots in Go and Python.",
+        "I'm a Computer Science student from Brazil focused on backend architecture, developer tooling, and full-stack web applications. I enjoy solving practical problems end-to-end, from writing automated C# plugins for the FFXIV Dalamud ecosystem to building fast Discord bots in Go and Python.",
       description2:
         "I continuously invest in software engineering fundamentals like object-oriented design, relational data modeling, SQL, and clean APIs while shipping real projects used by communities.",
       skillsTitle: "Tech Stack & Tooling",
@@ -112,7 +112,7 @@ export const translations = {
       eyebrow: "01 / SOBRE",
       title: "Construindo software com clareza e propósito.",
       description1:
-        "Sou estudante de Ciência da Computação focado em arquitetura backend, automação e desenvolvimento web full-stack. Gosto de resolver problemas reais de ponta a ponta — desde plugins desktop em C# para o ecossistema Dalamud (FFXIV) até bots rápidos em Go e Python.",
+        "Sou estudante de Ciência da Computação focado em arquitetura backend, automação e desenvolvimento web full-stack. Gosto de resolver problemas reais de ponta a ponta, desde plugins desktop em C# para o ecossistema Dalamud (FFXIV) até bots rápidos em Go e Python.",
       description2:
         "Invisto continuamente em fundamentos de engenharia de software como orientação a objetos, modelagem de dados, SQL e APIs limpas, colocando projetos reais em produção para comunidades.",
       skillsTitle: "Stack & Ferramentas",

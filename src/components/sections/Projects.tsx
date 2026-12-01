@@ -58,7 +58,7 @@ const projects: Project[] = [
     primaryLang: 'C#',
     langColor: '#239120',
     description: {
-      en: 'Automatic FFXIV Dalamud plugin that tracks Submarine Gil & Salvaged Accessories by day, month, year, and character — built to integrate with AutoRetainer Multi-Mode.',
+      en: 'Automatic FFXIV Dalamud plugin that tracks Submarine Gil & Salvaged Accessories by day, month, year, and character, built to integrate with AutoRetainer Multi-Mode.',
       pt: 'Plugin Dalamud automático que rastreia ganhos de Gil e acessórios de submarinos por dia, mês, ano e personagem, integrado ao AutoRetainer Multi-Mode.',
     },
     technologies: ['C#', '.NET', 'Dalamud', 'Analytics'],

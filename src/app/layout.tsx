@@ -25,11 +25,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vinicius-portifolio.discloud.dev"),
-  title: "Vinícius Lima — Backend & Full-Stack Developer",
+  title: "Vinícius Lima | Backend & Full-Stack Developer",
   description:
     "Portfolio of Vinícius Lima (n0way02): Full-Stack & Backend Developer building C# plugins, Go/Python services, and React/TypeScript web apps.",
   openGraph: {
-    title: "Vinícius Lima — Backend & Full-Stack Developer",
+    title: "Vinícius Lima | Backend & Full-Stack Developer",
     description:
       "Full-Stack & Backend Developer building C# plugins, Go/Python services, and React/TypeScript web apps.",
     url: "https://vinicius-portifolio.discloud.dev",
