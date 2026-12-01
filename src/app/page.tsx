@@ -6,12 +6,12 @@ import Contact from '@/components/sections/Contact'
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4">
+    <>
       <Hero />
       <About />
       <Projects />
       <Certificates />
       <Contact />
-    </div>
+    </>
   )
 }

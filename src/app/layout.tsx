@@ -1,31 +1,49 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
-import LanguageSwitch from "@/components/LanguageSwitch";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Vinícius Lima | Portfolio",
-  description: "Backend Developer portfolio showcasing my projects, certificates, and experience",
+  title: "Vinícius Lima — Backend & Full-Stack Developer",
+  description:
+    "Portfolio of Vinícius Lima (n0way02): Full-Stack & Backend Developer building C# plugins, Go/Python services, and React/TypeScript web apps.",
 };
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100`}>
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-blue-500/30">
         <LanguageProvider>
-          <div className="fixed top-4 right-4 z-50">
-            <LanguageSwitch />
-          </div>
-          <main className="min-h-screen">
-            {children}
-          </main>
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
         </LanguageProvider>
       </body>
     </html>
