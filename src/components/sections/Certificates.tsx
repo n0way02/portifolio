@@ -305,22 +305,22 @@ export default function Certificates() {
     selectedTrack === 'All' && !showAll ? filtered.slice(0, 6) : filtered
 
   return (
-    <section id="certificates" className="scroll-mt-20 border-b border-white/[0.08] py-20 md:py-24">
+    <section id="certificates" className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-20 md:py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-wider text-blue-400">
+            <p className="font-mono text-xs tracking-wider text-[#7E86F5]">
               {t('certificates.eyebrow')}
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-zinc-50 sm:text-4xl">
+            <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-[#FEFCFF] sm:text-4xl">
               {t('certificates.title')}
             </h2>
-            <p className="mt-3 max-w-xl text-base text-zinc-400">
+            <p className="mt-3 max-w-xl text-base text-[#a9a6b8]">
               {t('certificates.subtitle')}
             </p>
           </div>
 
-          <p className="font-mono text-xs text-zinc-500">
+          <p className="font-mono text-xs text-[#706d80]">
             {certificates.length} {t('certificates.countLabel')}
           </p>
         </div>
@@ -342,36 +342,36 @@ export default function Certificates() {
                   setSelectedTrack(track)
                   setShowAll(false)
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
                   active
-                    ? 'border-blue-500/50 bg-blue-500/15 text-blue-300'
-                    : 'border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-zinc-200'
+                    ? 'border-[#4E56B8]/70 bg-[#272D77] text-[#FEFCFF]'
+                    : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#a9a6b8] hover:border-[#272D77] hover:text-[#FEFCFF]'
                 }`}
               >
                 <span>{track === 'All' ? t('certificates.allTracks') : track}</span>
-                <span className="text-[10px] opacity-60">{count}</span>
+                <span className="text-[10px] opacity-65">{count}</span>
               </button>
             )
           })}
         </div>
 
         {/* Compact high-legibility rows */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111114] divide-y divide-white/[0.06]">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] divide-y divide-[#FEFCFF]/[0.06]">
           {visibleCertificates.map((cert, index) => (
             <div
               key={`${cert.title}-${index}`}
-              className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-white/[0.02] sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#100f19] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                  <span className="rounded border border-[#272D77]/70 bg-[#272D77]/25 px-2 py-0.5 font-mono text-[10px] text-[#FEFCFF]/90">
                     {cert.track}
                   </span>
-                  <span className="font-mono text-xs text-zinc-500">
+                  <span className="font-mono text-xs text-[#706d80]">
                     {cert.institution} · {cert.date}
                   </span>
                 </div>
-                <h3 className="mt-1.5 text-sm font-medium text-zinc-100 sm:text-base">
+                <h3 className="mt-1.5 text-sm font-medium text-[#FEFCFF] sm:text-base">
                   {cert.title}
                 </h3>
               </div>
@@ -380,7 +380,7 @@ export default function Certificates() {
                 href={cert.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 self-start rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-blue-500/40 hover:text-blue-300 sm:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="inline-flex shrink-0 items-center gap-1 self-start rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3 py-1.5 font-mono text-xs text-[#FEFCFF]/90 transition-colors hover:border-[#7E86F5]/60 hover:bg-[#272D77]/35 sm:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5]"
               >
                 {t('certificates.viewCertificate')}
                 <span aria-hidden="true">↗</span>
@@ -394,7 +394,7 @@ export default function Certificates() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-all hover:border-white/25 hover:bg-white/[0.06] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#FEFCFF]/14 bg-[#09080e] px-5 py-2.5 text-sm font-medium text-[#FEFCFF] transition-all hover:border-[#7E86F5]/50 hover:bg-[#100f19] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5]"
             >
               {showAll
                 ? t('certificates.showLess')

@@ -16,17 +16,17 @@ export default function Navbar() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#09090b]/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#FEFCFF]/[0.08] bg-[#020003]/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a
           href="#"
-          className="group inline-flex items-center gap-2.5 font-mono text-sm font-medium tracking-tight text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+          className="group inline-flex items-center gap-2.5 font-mono text-sm font-medium tracking-tight text-[#FEFCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] rounded-md"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] text-xs font-semibold text-white transition-colors group-hover:border-blue-500/50 group-hover:text-blue-400">
-            VL
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#272D77] bg-[#272D77]/35 text-xs font-semibold text-[#FEFCFF] transition-colors group-hover:bg-[#272D77] group-hover:border-[#7E86F5]/60">
+            &gt;_
           </span>
           <span>
-            n0way02<span className="text-zinc-500">.dev</span>
+            n0way02<span className="text-[#7E86F5]">.dev</span>
           </span>
         </a>
 
@@ -35,7 +35,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm"
+              className="text-sm text-[#a9a6b8] transition-colors hover:text-[#FEFCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] rounded-sm"
             >
               {link.label}
             </a>
@@ -49,7 +49,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-300 hover:bg-white/[0.08] md:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FEFCFF]/10 bg-[#FEFCFF]/[0.03] text-[#FEFCFF] hover:bg-[#FEFCFF]/[0.08] md:hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5]"
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen ? (
@@ -65,7 +65,7 @@ export default function Navbar() {
       {menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/[0.08] bg-[#09090b] px-6 py-4 md:hidden"
+          className="border-t border-[#FEFCFF]/[0.08] bg-[#020003] px-6 py-4 md:hidden"
         >
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
@@ -73,7 +73,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md py-1.5 text-sm text-zinc-300 hover:text-white"
+                className="rounded-md py-1.5 text-sm text-[#a9a6b8] hover:text-[#FEFCFF]"
               >
                 {link.label}
               </a>

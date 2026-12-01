@@ -24,9 +24,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vinicius-portifolio.discloud.dev"),
   title: "Vinícius Lima — Backend & Full-Stack Developer",
   description:
     "Portfolio of Vinícius Lima (n0way02): Full-Stack & Backend Developer building C# plugins, Go/Python services, and React/TypeScript web apps.",
+  openGraph: {
+    title: "Vinícius Lima — Backend & Full-Stack Developer",
+    description:
+      "Full-Stack & Backend Developer building C# plugins, Go/Python services, and React/TypeScript web apps.",
+    url: "https://vinicius-portifolio.discloud.dev",
+    siteName: "Vinícius Lima",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -39,7 +48,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${inter.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-blue-500/30">
+      <body className="min-h-screen bg-[#020003] text-[#FEFCFF] antialiased selection:bg-[#272D77]/70">
         <LanguageProvider>
           <Navbar />
           <main className="min-h-screen">{children}</main>
