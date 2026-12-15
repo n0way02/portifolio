@@ -185,40 +185,55 @@ export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<Category>('all')
   const [showAll, setShowAll] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
+  const hasMountedRef = useRef(false)
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced || !sectionRef.current) return
 
-    const ctx = gsap.context(() => {
-      gsap.from('.projects-header', {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      })
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.projects-header',
+          { y: 20, opacity: 0.01 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        )
+      }, sectionRef)
 
-      gsap.from('.project-card-item', {
-        y: 32,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.projects-grid',
-          start: 'top 82%',
-          once: true,
-        },
-      })
+      return () => ctx.revert()
+    }
+
+    // Smooth micro-reveal when switching category or expanding
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.project-card-item',
+        { y: 14, opacity: 0.2 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.35,
+          stagger: 0.04,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          overwrite: 'auto',
+        }
+      )
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [activeCategory, showAll])
 
   const filtered =
     activeCategory === 'all'
@@ -284,7 +299,7 @@ export default function Projects() {
             <SpotlightCard
               key={project.title}
               as="article"
-              className="project-card-item group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E56B8]/70 hover:shadow-[0_20px_50px_-20px_rgba(39,45,119,0.5)]"
+              className="project-card-item group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E56B8]/70 hover:shadow-[0_20px_50px_-20px_rgba(39,45,119,0.5)]"
             >
               <div>
                 {/* Top metadata row */}

@@ -45,18 +45,23 @@ export default function Contact({ emailConfig }: ContactProps) {
     if (prefersReduced || !sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('.contact-reveal', {
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      })
+      gsap.fromTo(
+        '.contact-reveal',
+        { y: 22, opacity: 0.01 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      )
     }, sectionRef)
 
     return () => ctx.revert()
@@ -176,7 +181,7 @@ export default function Contact({ emailConfig }: ContactProps) {
           </div>
 
           {/* Contact form */}
-          <SpotlightCard className="contact-reveal lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 sm:p-8">
+          <SpotlightCard className="contact-reveal lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>

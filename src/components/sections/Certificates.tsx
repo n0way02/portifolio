@@ -306,18 +306,23 @@ export default function Certificates() {
     if (prefersReduced || !sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('.cert-reveal', {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      })
+      gsap.fromTo(
+        '.cert-reveal',
+        { y: 20, opacity: 0.01 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      )
     }, sectionRef)
 
     return () => ctx.revert()
@@ -387,7 +392,7 @@ export default function Certificates() {
         </div>
 
         {/* Compact high-legibility rows */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] divide-y divide-[#FEFCFF]/[0.06]">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md divide-y divide-[#FEFCFF]/[0.06]">
           {visibleCertificates.map((cert, index) => (
             <div
               key={`${cert.title}-${index}`}

@@ -6,7 +6,7 @@ export default function Footer() {
   const { t } = useLanguage()
 
   return (
-    <footer className="border-t border-[#FEFCFF]/[0.08] bg-[#020003]">
+    <footer className="border-t border-[#FEFCFF]/[0.08] bg-[#020003]/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
         <div className="flex items-center gap-2 text-xs text-[#706d80]">
           <span className="font-mono text-[#FEFCFF]">Vinícius Lima</span>

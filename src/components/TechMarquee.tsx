@@ -20,7 +20,7 @@ export default function TechMarquee() {
   return (
     <div
       aria-label="Technologies"
-      className="relative overflow-hidden border-b border-[#FEFCFF]/[0.08] bg-[#05040a] py-4"
+      className="relative overflow-hidden border-b border-[#FEFCFF]/[0.08] bg-[#05040a]/65 backdrop-blur-md py-4"
     >
       {/* Left/right edge masks */}
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#020003] to-transparent" />

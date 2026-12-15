@@ -5,7 +5,6 @@ import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/i18n/LanguageContext'
-import HeroWebGL from '@/components/HeroWebGL'
 import MagneticButton from '@/components/MagneticButton'
 import SpotlightCard from '@/components/SpotlightCard'
 
@@ -60,14 +59,6 @@ export default function Hero() {
       ref={sectionRef}
       className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-[#FEFCFF]/[0.08]"
     >
-      {/* Interactive Three.js WebGL shader wave + particle field */}
-      <HeroWebGL />
-
-      {/* Bottom fade so WebGL melts seamlessly into #020003 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-t from-[#020003] via-[#020003]/80 to-transparent"
-      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 left-1/2 z-[1] h-80 w-[44rem] -translate-x-1/2 rounded-full bg-[#272D77]/30 blur-[130px]"

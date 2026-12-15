@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import InteractiveBackground from "@/components/InteractiveBackground";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,10 +52,13 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#020003] text-[#FEFCFF] antialiased selection:bg-[#272D77]/70">
         <LanguageProvider>
+          <InteractiveBackground />
           <SmoothScroll />
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
+          <div className="relative z-10">
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+          </div>
         </LanguageProvider>
       </body>
     </html>

@@ -50,18 +50,23 @@ export default function About() {
     if (prefersReduced || !sectionRef.current) return
 
     const ctx = gsap.context(() => {
-      gsap.from('.about-reveal', {
-        y: 28,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      })
+      gsap.fromTo(
+        '.about-reveal',
+        { y: 22, opacity: 0.01 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 92%',
+            once: true,
+          },
+        }
+      )
     }, sectionRef)
 
     return () => ctx.revert()
@@ -95,7 +100,7 @@ export default function About() {
               {skillGroups.map((group) => (
                 <SpotlightCard
                   key={group.key}
-                  className="about-reveal rounded-xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#272D77]"
+                  className="about-reveal rounded-xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#272D77]"
                 >
                   <h4 className="font-[family-name:var(--font-jakarta)] text-sm font-semibold text-[#FEFCFF]">
                     {t(`about.categories.${group.key}`)}
