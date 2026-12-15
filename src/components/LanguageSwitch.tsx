@@ -18,7 +18,7 @@ export default function LanguageSwitch() {
         className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
           language === 'en'
             ? 'bg-[#272D77] text-[#FEFCFF] font-medium'
-            : 'text-[#a9a6b8] hover:text-[#FEFCFF]'
+            : 'text-[#c4c1d4] hover:text-[#FEFCFF]'
         }`}
       >
         EN
@@ -30,7 +30,7 @@ export default function LanguageSwitch() {
         className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
           language === 'pt'
             ? 'bg-[#272D77] text-[#FEFCFF] font-medium'
-            : 'text-[#a9a6b8] hover:text-[#FEFCFF]'
+            : 'text-[#c4c1d4] hover:text-[#FEFCFF]'
         }`}
       >
         PT

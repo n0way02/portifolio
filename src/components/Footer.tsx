@@ -8,13 +8,13 @@ export default function Footer() {
   return (
     <footer className="border-t border-[#FEFCFF]/[0.08] bg-[#020003]/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
-        <div className="flex items-center gap-2 text-xs text-[#706d80]">
+        <div className="flex items-center gap-2 text-xs text-[#9591a8]">
           <span className="font-mono text-[#FEFCFF]">Vinícius Lima</span>
           <span>·</span>
           <span>{t('footer.rights')}</span>
         </div>
 
-        <div className="flex items-center gap-5 text-xs text-[#a9a6b8]">
+        <div className="flex items-center gap-5 text-xs text-[#c4c1d4]">
           <a
             href="https://github.com/n0way02"
             target="_blank"

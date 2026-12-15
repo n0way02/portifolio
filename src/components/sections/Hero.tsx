@@ -78,7 +78,7 @@ export default function Hero() {
 
             <h1 className="font-[family-name:var(--font-jakarta)] text-5xl font-bold tracking-[-0.04em] text-[#FEFCFF] sm:text-6xl lg:text-[4.25rem] leading-[1.04]">
               <span className="block overflow-hidden pb-1">
-                <span className="hero-line block text-[#a9a6b8] text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-[-0.03em]">
+                <span className="hero-line block text-[#c4c1d4] text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold tracking-[-0.03em]">
                   {t('hero.greeting')}
                 </span>
               </span>
@@ -93,7 +93,7 @@ export default function Hero() {
               {t('hero.role')}
             </p>
 
-            <p className="hero-fade mt-5 max-w-xl text-base leading-relaxed text-[#a9a6b8]">
+            <p className="hero-fade mt-5 max-w-xl text-base leading-relaxed text-[#c4c1d4]">
               {t('hero.summary')}
             </p>
 
@@ -121,7 +121,7 @@ export default function Hero() {
             </div>
 
             {/* Social quick links */}
-            <div className="hero-fade mt-8 flex items-center gap-5 text-sm text-[#a9a6b8]">
+            <div className="hero-fade mt-8 flex items-center gap-5 text-sm text-[#c4c1d4]">
               <a
                 href="https://github.com/n0way02"
                 target="_blank"
@@ -159,7 +159,7 @@ export default function Hero() {
 
           {/* Right column: Glassmorphic spotlight profile card */}
           <div className="hero-card lg:col-span-5">
-            <SpotlightCard className="mx-auto max-w-sm rounded-2xl border border-[#272D77]/70 bg-[#09080e]/80 p-5 backdrop-blur-xl shadow-[0_24px_70px_-20px_rgba(39,45,119,0.55)]">
+            <SpotlightCard className="mx-auto max-w-sm rounded-2xl border border-[#272D77]/75 bg-[#09080e]/90 p-5 backdrop-blur-xl shadow-[0_24px_70px_-20px_rgba(39,45,119,0.55)]">
               <div className="flex items-center gap-4">
                 <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#7E86F5]/40">
                   <Image
@@ -175,8 +175,8 @@ export default function Hero() {
                   <p className="font-[family-name:var(--font-jakarta)] text-base font-semibold text-[#FEFCFF] truncate">
                     Vinícius Lima
                   </p>
-                  <p className="font-mono text-xs text-[#a9a6b8]">@n0way02</p>
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#a9a6b8]">
+                  <p className="font-mono text-xs text-[#c4c1d4]">@n0way02</p>
+                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#c4c1d4]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#7E86F5]" />
                     Backend &amp; Full-Stack
                   </p>
@@ -188,7 +188,7 @@ export default function Hero() {
                   <p className="font-[family-name:var(--font-jakarta)] text-xl font-bold text-[#FEFCFF]">
                     31+
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#706d80]">
+                  <p className="mt-0.5 text-[11px] text-[#9591a8]">
                     {t('hero.metrics.repos')}
                   </p>
                 </div>
@@ -196,7 +196,7 @@ export default function Hero() {
                   <p className="font-[family-name:var(--font-jakarta)] text-xl font-bold text-[#FEFCFF]">
                     460+
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#706d80]">
+                  <p className="mt-0.5 text-[11px] text-[#9591a8]">
                     {t('hero.metrics.contributions')}
                   </p>
                 </div>
@@ -204,14 +204,14 @@ export default function Hero() {
                   <p className="font-[family-name:var(--font-jakarta)] text-xl font-bold text-[#FEFCFF]">
                     36
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#706d80]">
+                  <p className="mt-0.5 text-[11px] text-[#9591a8]">
                     {t('hero.metrics.certs')}
                   </p>
                 </div>
               </div>
 
               <div className="mt-4 rounded-xl border border-[#272D77]/60 bg-[#020003]/85 px-3.5 py-3">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-[#706d80]">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-[#9591a8]">
                   {t('hero.focusLabel')}
                 </p>
                 <p className="mt-1 font-mono text-xs text-[#FEFCFF]">
@@ -228,7 +228,7 @@ export default function Hero() {
         aria-hidden="true"
         className="hero-scroll-cue pointer-events-none absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
       >
-        <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#706d80]">
+        <span className="font-mono text-[10px] tracking-[0.25em] uppercase text-[#9591a8]">
           Scroll
         </span>
         <div className="h-8 w-[1px] overflow-hidden bg-[#FEFCFF]/10">

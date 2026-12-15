@@ -125,7 +125,7 @@ export default function Contact({ emailConfig }: ContactProps) {
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           {/* Direct channels */}
           <div className="contact-reveal lg:col-span-5 space-y-6">
-            <p className="text-base leading-relaxed text-[#a9a6b8]">
+            <p className="text-base leading-relaxed text-[#c4c1d4]">
               {t('contact.description')}
             </p>
 
@@ -145,7 +145,7 @@ export default function Contact({ emailConfig }: ContactProps) {
                   </svg>
                   <span className="font-mono text-xs sm:text-sm">vinilimab@gmail.com</span>
                 </span>
-                <span className="text-[#706d80]">↗</span>
+                <span className="text-[#9591a8]">↗</span>
               </a>
 
               <a
@@ -160,7 +160,7 @@ export default function Contact({ emailConfig }: ContactProps) {
                   </svg>
                   <span>LinkedIn</span>
                 </span>
-                <span className="text-[#706d80]">↗</span>
+                <span className="text-[#9591a8]">↗</span>
               </a>
 
               <a
@@ -175,19 +175,19 @@ export default function Contact({ emailConfig }: ContactProps) {
                   </svg>
                   <span>GitHub (@n0way02)</span>
                 </span>
-                <span className="text-[#706d80]">↗</span>
+                <span className="text-[#9591a8]">↗</span>
               </a>
             </div>
           </div>
 
           {/* Contact form */}
-          <SpotlightCard className="contact-reveal lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-6 sm:p-8">
+          <SpotlightCard className="contact-reveal lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.1] bg-[#09080e]/90 backdrop-blur-xl p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="name"
-                  className="mb-1.5 block font-mono text-xs text-[#a9a6b8]"
+                  className="mb-1.5 block font-mono text-xs text-[#c4c1d4]"
                 >
                   {t('contact.name')}
                 </label>
@@ -200,14 +200,14 @@ export default function Contact({ emailConfig }: ContactProps) {
                   placeholder={t('contact.namePlaceholder')}
                   required
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#706d80] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
+                  className="w-full rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#9591a8] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block font-mono text-xs text-[#a9a6b8]"
+                  className="mb-1.5 block font-mono text-xs text-[#c4c1d4]"
                 >
                   {t('contact.email')}
                 </label>
@@ -220,7 +220,7 @@ export default function Contact({ emailConfig }: ContactProps) {
                   placeholder={t('contact.emailPlaceholder')}
                   required
                   disabled={status === 'loading'}
-                  className="w-full rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#706d80] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
+                  className="w-full rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#9591a8] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
                 />
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function Contact({ emailConfig }: ContactProps) {
             <div>
               <label
                 htmlFor="message"
-                className="mb-1.5 block font-mono text-xs text-[#a9a6b8]"
+                className="mb-1.5 block font-mono text-xs text-[#c4c1d4]"
               >
                 {t('contact.message')}
               </label>
@@ -241,7 +241,7 @@ export default function Contact({ emailConfig }: ContactProps) {
                 required
                 disabled={status === 'loading'}
                 rows={4}
-                className="w-full resize-none rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#706d80] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
+                className="w-full resize-none rounded-lg border border-[#FEFCFF]/12 bg-[#020003] px-3.5 py-2.5 text-sm text-[#FEFCFF] placeholder:text-[#9591a8] transition-colors focus:border-[#7E86F5] focus:outline-none focus:ring-2 focus:ring-[#272D77]/60 disabled:opacity-50"
               />
             </div>
 

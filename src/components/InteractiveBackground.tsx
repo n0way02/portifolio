@@ -47,21 +47,21 @@ const waveFragmentShader = /* glsl */ `
 
     float h = clamp((vElevation + 0.55) * 0.85, 0.0, 1.0);
 
-    vec3 color = mix(deepCanvas, indigoCore, smoothstep(0.05, 0.62, h));
-    color = mix(color, indigoGlow, smoothstep(0.58, 0.92, h) * 0.85);
-    color = mix(color, pureWhite, smoothstep(0.88, 1.0, h) * 0.32);
+    vec3 color = mix(deepCanvas, indigoCore, smoothstep(0.08, 0.65, h));
+    color = mix(color, indigoGlow, smoothstep(0.62, 0.94, h) * 0.65);
+    color = mix(color, pureWhite, smoothstep(0.9, 1.0, h) * 0.14);
 
     // Fine luminous contour lines
     float gridX = abs(fract(vUv.x * 34.0 - 0.5) - 0.5) / fwidth(vUv.x * 34.0);
     float gridY = abs(fract(vUv.y * 34.0 - 0.5) - 0.5) / fwidth(vUv.y * 34.0);
     float line = 1.0 - min(min(gridX, gridY), 1.0);
-    color += indigoGlow * line * (0.11 + h * 0.2);
+    color += indigoGlow * line * (0.08 + h * 0.14);
 
     // Radial edge fade
     float edgeFade = 1.0 - smoothstep(0.26, 0.52, length(vUv - 0.5));
-    // Slightly softer below the hero so text & cards stay crisp everywhere
-    float scrollAttenuation = mix(1.0, 0.58, smoothstep(0.05, 0.35, uScroll));
-    float alpha = edgeFade * (0.34 + h * 0.52) * scrollAttenuation;
+    // Stronger in hero, subtle below so text & cards stay super readable
+    float scrollAttenuation = mix(0.78, 0.34, smoothstep(0.05, 0.32, uScroll));
+    float alpha = edgeFade * (0.28 + h * 0.45) * scrollAttenuation;
 
     gl_FragColor = vec4(color, alpha);
   }
@@ -152,10 +152,10 @@ export default function InteractiveBackground() {
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.036,
+      size: 0.032,
       vertexColors: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.42,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     })
@@ -245,10 +245,17 @@ export default function InteractiveBackground() {
   }, [])
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    />
+    <>
+      <div
+        ref={containerRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      />
+      {/* Subtle dark center scrim so body copy stays crisp over the 3D scene */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(ellipse_70%_65%_at_50%_45%,rgba(2,0,3,0.68)_0%,rgba(2,0,3,0.38)_65%,rgba(2,0,3,0.55)_100%)]"
+      />
+    </>
   )
 }

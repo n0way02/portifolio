@@ -351,12 +351,12 @@ export default function Certificates() {
             <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-[#FEFCFF] sm:text-4xl">
               {t('certificates.title')}
             </h2>
-            <p className="mt-3 max-w-xl text-base text-[#a9a6b8]">
+            <p className="mt-3 max-w-xl text-base text-[#c4c1d4]">
               {t('certificates.subtitle')}
             </p>
           </div>
 
-          <p className="font-mono text-xs text-[#706d80]">
+          <p className="font-mono text-xs text-[#9591a8]">
             {certificates.length} {t('certificates.countLabel')}
           </p>
         </div>
@@ -381,7 +381,7 @@ export default function Certificates() {
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
                   active
                     ? 'border-[#4E56B8]/70 bg-[#272D77] text-[#FEFCFF]'
-                    : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#a9a6b8] hover:border-[#272D77] hover:text-[#FEFCFF]'
+                    : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#c4c1d4] hover:border-[#272D77] hover:text-[#FEFCFF]'
                 }`}
               >
                 <span>{track === 'All' ? t('certificates.allTracks') : track}</span>
@@ -392,7 +392,7 @@ export default function Certificates() {
         </div>
 
         {/* Compact high-legibility rows */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md divide-y divide-[#FEFCFF]/[0.06]">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#FEFCFF]/[0.1] bg-[#09080e]/90 backdrop-blur-xl divide-y divide-[#FEFCFF]/[0.07]">
           {visibleCertificates.map((cert, index) => (
             <div
               key={`${cert.title}-${index}`}
@@ -403,7 +403,7 @@ export default function Certificates() {
                   <span className="rounded border border-[#272D77]/70 bg-[#272D77]/25 px-2 py-0.5 font-mono text-[10px] text-[#FEFCFF]/90">
                     {cert.track}
                   </span>
-                  <span className="font-mono text-xs text-[#706d80]">
+                  <span className="font-mono text-xs text-[#9591a8]">
                     {cert.institution} · {cert.date}
                   </span>
                 </div>

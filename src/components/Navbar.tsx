@@ -55,7 +55,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-[#a9a6b8] transition-colors hover:text-[#FEFCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] rounded-sm"
+              className="text-sm text-[#c4c1d4] transition-colors hover:text-[#FEFCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] rounded-sm"
             >
               {link.label}
             </a>
@@ -93,7 +93,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-md py-1.5 text-sm text-[#a9a6b8] hover:text-[#FEFCFF]"
+                className="rounded-md py-1.5 text-sm text-[#c4c1d4] hover:text-[#FEFCFF]"
               >
                 {link.label}
               </a>

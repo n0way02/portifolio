@@ -258,7 +258,7 @@ export default function Projects() {
             <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.03em] text-[#FEFCFF] sm:text-4xl">
               {t('projects.title')}
             </h2>
-            <p className="mt-3 max-w-xl text-base text-[#a9a6b8]">
+            <p className="mt-3 max-w-xl text-base text-[#c4c1d4]">
               {t('projects.subtitle')}
             </p>
           </div>
@@ -284,7 +284,7 @@ export default function Projects() {
                   className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
                     active
                       ? 'border-[#4E56B8]/70 bg-[#272D77] text-[#FEFCFF] shadow-[0_0_20px_-6px_rgba(126,134,245,0.5)]'
-                      : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#a9a6b8] hover:border-[#272D77] hover:text-[#FEFCFF]'
+                      : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#c4c1d4] hover:border-[#272D77] hover:text-[#FEFCFF]'
                   }`}
                 >
                   {t(`projects.filters.${key}`)}
@@ -299,13 +299,13 @@ export default function Projects() {
             <SpotlightCard
               key={project.title}
               as="article"
-              className="project-card-item group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E56B8]/70 hover:shadow-[0_20px_50px_-20px_rgba(39,45,119,0.5)]"
+              className="project-card-item group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.1] bg-[#09080e]/90 backdrop-blur-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E56B8]/70 hover:shadow-[0_20px_50px_-20px_rgba(39,45,119,0.5)]"
             >
               <div>
                 {/* Top metadata row */}
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#a9a6b8]">
-                    <span className="text-[10px] text-[#706d80]">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs text-[#c4c1d4]">
+                    <span className="text-[10px] text-[#9591a8]">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span
@@ -317,7 +317,7 @@ export default function Projects() {
 
                   <div className="flex items-center gap-2">
                     {project.stars && project.stars > 0 && (
-                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#a9a6b8]">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-[#c4c1d4]">
                         <svg className="h-3.5 w-3.5 text-amber-400/90" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
@@ -337,7 +337,7 @@ export default function Projects() {
                   {project.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#a9a6b8]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#c4c1d4]">
                   {project.description[language]}
                 </p>
               </div>
@@ -348,7 +348,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#FEFCFF]/[0.07] bg-[#020003]/90 px-2 py-0.5 font-mono text-[11px] text-[#a9a6b8]"
+                      className="rounded-md border border-[#FEFCFF]/[0.07] bg-[#020003]/90 px-2 py-0.5 font-mono text-[11px] text-[#c4c1d4]"
                     >
                       {tech}
                     </span>

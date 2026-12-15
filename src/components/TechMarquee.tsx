@@ -30,7 +30,7 @@ export default function TechMarquee() {
         {[...stackItems, ...stackItems].map((item, idx) => (
           <div
             key={`${item}-${idx}`}
-            className="flex items-center gap-8 font-mono text-xs tracking-widest uppercase text-[#a9a6b8]"
+            className="flex items-center gap-8 font-mono text-xs tracking-widest uppercase text-[#c4c1d4]"
           >
             <span className="transition-colors hover:text-[#FEFCFF]">{item}</span>
             <span className="h-1 w-1 rounded-full bg-[#272D77]" />

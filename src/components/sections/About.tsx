@@ -87,20 +87,20 @@ export default function About() {
         </h2>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="about-reveal space-y-4 text-base leading-relaxed text-[#a9a6b8] lg:col-span-5">
+          <div className="about-reveal space-y-4 text-base leading-relaxed text-[#c4c1d4] lg:col-span-5">
             <p>{t('about.description1')}</p>
             <p>{t('about.description2')}</p>
           </div>
 
           <div className="lg:col-span-7">
-            <h3 className="about-reveal mb-4 font-mono text-xs uppercase tracking-wider text-[#706d80]">
+            <h3 className="about-reveal mb-4 font-mono text-xs uppercase tracking-wider text-[#9591a8]">
               {t('about.skillsTitle')}
             </h3>
             <div className="grid gap-4 sm:grid-cols-3">
               {skillGroups.map((group) => (
                 <SpotlightCard
                   key={group.key}
-                  className="about-reveal rounded-xl border border-[#FEFCFF]/[0.09] bg-[#09080e]/75 backdrop-blur-md p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#272D77]"
+                  className="about-reveal rounded-xl border border-[#FEFCFF]/[0.1] bg-[#09080e]/90 backdrop-blur-xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#272D77]"
                 >
                   <h4 className="font-[family-name:var(--font-jakarta)] text-sm font-semibold text-[#FEFCFF]">
                     {t(`about.categories.${group.key}`)}
@@ -109,7 +109,7 @@ export default function About() {
                     {group.items.map((item) => (
                       <li
                         key={item.name}
-                        className="flex items-center gap-2.5 text-sm text-[#a9a6b8]"
+                        className="flex items-center gap-2.5 text-sm text-[#c4c1d4]"
                       >
                         <span
                           className="h-2 w-2 shrink-0 rounded-full"
