@@ -24,8 +24,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
@@ -42,44 +50,80 @@ body {
   color: #fefcff;
 }
 
-/* Subtle engineering grid background for the hero */
+/* Subtle engineering grid background */
 .bg-grid-subtle {
   background-image:
-    linear-gradient(to right, rgba(254, 252, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(254, 252, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(254, 252, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(254, 252, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-@keyframes fadeUp {
+/* Oryzo-style cursor-tracking spotlight on cards */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(126, 134, 245, 0.14),
+    rgba(39, 45, 119, 0.08) 40%,
+    transparent 72%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Continuous marquee */
+@keyframes marqueeScroll {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    transform: translateX(0);
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateX(-50%);
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+.marquee-track {
+  animation: marqueeScroll 32s linear infinite;
 }
 
-.animate-fade-up-delay-1 {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
-.animate-fade-up-delay-2 {
-  animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+/* Scroll cue animation */
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-drop {
+  animation: scrollDrop 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-fade-up,
-  .animate-fade-up-delay-1,
-  .animate-fade-up-delay-2 {
+  .marquee-track,
+  .animate-scroll-drop {
     animation: none;
   }
 }

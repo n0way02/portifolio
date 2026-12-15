@@ -1,8 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/i18n/LanguageContext'
 import emailjs from '@emailjs/browser'
+import SpotlightCard from '@/components/SpotlightCard'
+import MagneticButton from '@/components/MagneticButton'
+
+gsap.registerPlugin(ScrollTrigger)
 
 type EmailConfig = {
   serviceId: string
@@ -22,6 +28,7 @@ export default function Contact({ emailConfig }: ContactProps) {
     message: '',
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const sectionRef = useRef<HTMLElement>(null)
 
   const serviceId = emailConfig?.serviceId || process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || ''
   const templateId = emailConfig?.templateId || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || ''
@@ -32,6 +39,28 @@ export default function Contact({ emailConfig }: ContactProps) {
       emailjs.init({ publicKey })
     }
   }, [publicKey])
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced || !sectionRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.from('.contact-reveal', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -79,18 +108,18 @@ export default function Contact({ emailConfig }: ContactProps) {
   }
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 md:py-24">
+    <section ref={sectionRef} id="contact" className="scroll-mt-20 py-24 md:py-28">
       <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs tracking-wider text-[#7E86F5]">
+        <p className="contact-reveal font-mono text-xs tracking-wider text-[#7E86F5]">
           {t('contact.eyebrow')}
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-[#FEFCFF] sm:text-4xl">
+        <h2 className="contact-reveal mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.03em] text-[#FEFCFF] sm:text-4xl">
           {t('contact.title')}
         </h2>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
           {/* Direct channels */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="contact-reveal lg:col-span-5 space-y-6">
             <p className="text-base leading-relaxed text-[#a9a6b8]">
               {t('contact.description')}
             </p>
@@ -147,10 +176,8 @@ export default function Contact({ emailConfig }: ContactProps) {
           </div>
 
           {/* Contact form */}
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 sm:p-8 space-y-5"
-          >
+          <SpotlightCard className="contact-reveal lg:col-span-7 rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 sm:p-8">
+            <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label
@@ -225,14 +252,17 @@ export default function Contact({ emailConfig }: ContactProps) {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="w-full rounded-lg border border-[#4E56B8]/50 bg-[#272D77] px-5 py-3 text-sm font-medium text-[#FEFCFF] shadow-[0_1px_0_0_rgba(254,252,255,0.16)_inset] transition-all hover:bg-[#343C9A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5]"
-            >
-              {status === 'loading' ? t('contact.sending') : t('contact.send')}
-            </button>
-          </form>
+            <MagneticButton className="w-full" strength={0.08}>
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="w-full rounded-lg border border-[#4E56B8]/60 bg-[#272D77] px-5 py-3 text-sm font-medium text-[#FEFCFF] shadow-[0_0_26px_-6px_rgba(126,134,245,0.45),0_1px_0_0_rgba(254,252,255,0.16)_inset] transition-all hover:bg-[#343C9A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5]"
+              >
+                {status === 'loading' ? t('contact.sending') : t('contact.send')}
+              </button>
+            </MagneticButton>
+            </form>
+          </SpotlightCard>
         </div>
       </div>
     </section>

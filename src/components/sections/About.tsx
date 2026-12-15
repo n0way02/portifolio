@@ -1,6 +1,12 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/i18n/LanguageContext'
+import SpotlightCard from '@/components/SpotlightCard'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const skillGroups = [
   {
@@ -37,32 +43,59 @@ const skillGroups = [
 
 export default function About() {
   const { t } = useLanguage()
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced || !sectionRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.from('.about-reveal', {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
-    <section id="about" className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-20 md:py-24">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-24 md:py-28"
+    >
       <div className="mx-auto max-w-5xl px-6">
-        <p className="font-mono text-xs tracking-wider text-[#7E86F5]">
+        <p className="about-reveal font-mono text-xs tracking-wider text-[#7E86F5]">
           {t('about.eyebrow')}
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-[#FEFCFF] sm:text-4xl">
+        <h2 className="about-reveal mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.03em] text-[#FEFCFF] sm:text-4xl">
           {t('about.title')}
         </h2>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-12">
-          <div className="space-y-4 text-base leading-relaxed text-[#a9a6b8] lg:col-span-5">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <div className="about-reveal space-y-4 text-base leading-relaxed text-[#a9a6b8] lg:col-span-5">
             <p>{t('about.description1')}</p>
             <p>{t('about.description2')}</p>
           </div>
 
           <div className="lg:col-span-7">
-            <h3 className="mb-4 font-mono text-xs uppercase tracking-wider text-[#706d80]">
+            <h3 className="about-reveal mb-4 font-mono text-xs uppercase tracking-wider text-[#706d80]">
               {t('about.skillsTitle')}
             </h3>
             <div className="grid gap-4 sm:grid-cols-3">
               {skillGroups.map((group) => (
-                <div
+                <SpotlightCard
                   key={group.key}
-                  className="rounded-xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-5 transition-colors hover:border-[#272D77]"
+                  className="about-reveal rounded-xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#272D77]"
                 >
                   <h4 className="font-[family-name:var(--font-jakarta)] text-sm font-semibold text-[#FEFCFF]">
                     {t(`about.categories.${group.key}`)}
@@ -81,7 +114,7 @@ export default function About() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>

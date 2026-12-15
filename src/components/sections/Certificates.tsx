@@ -1,7 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/i18n/LanguageContext'
+
+gsap.registerPlugin(ScrollTrigger)
 
 type Track = 'All' | 'Data & SQL' | 'Java' | 'Go' | 'Python' | 'React & JS' | 'HTML & CSS'
 
@@ -295,6 +299,29 @@ export default function Certificates() {
   const { t } = useLanguage()
   const [selectedTrack, setSelectedTrack] = useState<Track>('All')
   const [showAll, setShowAll] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced || !sectionRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.from('.cert-reveal', {
+        y: 26,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const filtered =
     selectedTrack === 'All'
@@ -305,9 +332,13 @@ export default function Certificates() {
     selectedTrack === 'All' && !showAll ? filtered.slice(0, 6) : filtered
 
   return (
-    <section id="certificates" className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-20 md:py-24">
+    <section
+      ref={sectionRef}
+      id="certificates"
+      className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-24 md:py-28"
+    >
       <div className="mx-auto max-w-5xl px-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="cert-reveal flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-wider text-[#7E86F5]">
               {t('certificates.eyebrow')}

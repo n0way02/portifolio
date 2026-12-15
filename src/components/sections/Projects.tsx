@@ -1,7 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/i18n/LanguageContext'
+import SpotlightCard from '@/components/SpotlightCard'
+
+gsap.registerPlugin(ScrollTrigger)
 
 type Category = 'all' | 'plugins' | 'bots' | 'web'
 
@@ -179,6 +184,41 @@ export default function Projects() {
   const { language, t } = useLanguage()
   const [activeCategory, setActiveCategory] = useState<Category>('all')
   const [showAll, setShowAll] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced || !sectionRef.current) return
+
+    const ctx = gsap.context(() => {
+      gsap.from('.projects-header', {
+        y: 26,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      })
+
+      gsap.from('.project-card-item', {
+        y: 32,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.projects-grid',
+          start: 'top 82%',
+          once: true,
+        },
+      })
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const filtered =
     activeCategory === 'all'
@@ -189,14 +229,18 @@ export default function Projects() {
     activeCategory === 'all' && !showAll ? filtered.slice(0, 6) : filtered
 
   return (
-    <section id="projects" className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-20 md:py-24">
+    <section
+      ref={sectionRef}
+      id="projects"
+      className="scroll-mt-20 border-b border-[#FEFCFF]/[0.08] py-24 md:py-28"
+    >
       <div className="mx-auto max-w-5xl px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="projects-header flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs tracking-wider text-[#7E86F5]">
               {t('projects.eyebrow')}
             </p>
-            <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.02em] text-[#FEFCFF] sm:text-4xl">
+            <h2 className="mt-2 font-[family-name:var(--font-jakarta)] text-3xl font-bold tracking-[-0.03em] text-[#FEFCFF] sm:text-4xl">
               {t('projects.title')}
             </h2>
             <p className="mt-3 max-w-xl text-base text-[#a9a6b8]">
@@ -224,7 +268,7 @@ export default function Projects() {
                   }}
                   className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] ${
                     active
-                      ? 'border-[#4E56B8]/70 bg-[#272D77] text-[#FEFCFF]'
+                      ? 'border-[#4E56B8]/70 bg-[#272D77] text-[#FEFCFF] shadow-[0_0_20px_-6px_rgba(126,134,245,0.5)]'
                       : 'border-[#FEFCFF]/[0.08] bg-[#09080e] text-[#a9a6b8] hover:border-[#272D77] hover:text-[#FEFCFF]'
                   }`}
                 >
@@ -235,18 +279,22 @@ export default function Projects() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {displayedProjects.map((project) => (
-            <article
+        <div className="projects-grid mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {displayedProjects.map((project, idx) => (
+            <SpotlightCard
               key={project.title}
-              className="group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#272D77] hover:bg-[#100f19]"
+              as="article"
+              className="project-card-item group flex flex-col justify-between rounded-2xl border border-[#FEFCFF]/[0.08] bg-[#09080e] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#4E56B8]/70 hover:shadow-[0_20px_50px_-20px_rgba(39,45,119,0.5)]"
             >
               <div>
                 {/* Top metadata row */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex items-center gap-2 font-mono text-xs text-[#a9a6b8]">
+                    <span className="text-[10px] text-[#706d80]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                     <span
-                      className="h-2.5 w-2.5 rounded-full"
+                      className="h-2 w-2 rounded-full"
                       style={{ backgroundColor: project.langColor }}
                     />
                     <span>{project.primaryLang}</span>
@@ -270,7 +318,7 @@ export default function Projects() {
                 </div>
 
                 {/* Title & description */}
-                <h3 className="mt-4 font-[family-name:var(--font-jakarta)] text-lg font-semibold text-[#FEFCFF]">
+                <h3 className="mt-4 font-[family-name:var(--font-jakarta)] text-lg font-semibold text-[#FEFCFF] transition-colors group-hover:text-white">
                   {project.title}
                 </h3>
 
@@ -285,7 +333,7 @@ export default function Projects() {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[#FEFCFF]/[0.07] bg-[#020003] px-2 py-0.5 font-mono text-[11px] text-[#a9a6b8]"
+                      className="rounded-md border border-[#FEFCFF]/[0.07] bg-[#020003]/90 px-2 py-0.5 font-mono text-[11px] text-[#a9a6b8]"
                     >
                       {tech}
                     </span>
@@ -318,7 +366,7 @@ export default function Projects() {
                   )}
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
 

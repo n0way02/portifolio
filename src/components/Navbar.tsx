@@ -1,12 +1,25 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useLanguage } from '@/i18n/LanguageContext'
 import LanguageSwitch from '@/components/LanguageSwitch'
 
 export default function Navbar() {
   const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0)
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    return () => window.removeEventListener('scroll', updateProgress)
+  }, [])
 
   const navLinks = [
     { href: '#about', label: t('nav.about') },
@@ -16,13 +29,20 @@ export default function Navbar() {
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#FEFCFF]/[0.08] bg-[#020003]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#FEFCFF]/[0.08] bg-[#020003]/80 backdrop-blur-xl">
+      {/* Scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#272D77] via-[#7E86F5] to-[#FEFCFF]/80 transition-transform duration-75"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <a
           href="#"
           className="group inline-flex items-center gap-2.5 font-mono text-sm font-medium tracking-tight text-[#FEFCFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7E86F5] rounded-md"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#272D77] bg-[#272D77]/35 text-xs font-semibold text-[#FEFCFF] transition-colors group-hover:bg-[#272D77] group-hover:border-[#7E86F5]/60">
+          <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#272D77] bg-[#272D77]/35 text-xs font-semibold text-[#FEFCFF] transition-all group-hover:bg-[#272D77] group-hover:border-[#7E86F5]/60">
             &gt;_
           </span>
           <span>

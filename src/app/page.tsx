@@ -1,4 +1,5 @@
 import Hero from '@/components/sections/Hero'
+import TechMarquee from '@/components/TechMarquee'
 import About from '@/components/sections/About'
 import Projects from '@/components/sections/Projects'
 import Certificates from '@/components/sections/Certificates'
@@ -16,6 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <TechMarquee />
       <About />
       <Projects />
       <Certificates />
